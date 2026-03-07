@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -77,52 +112,295 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.0
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'janitor'
+
+The following objects are masked from 'package:stats':
+
+    chisq.test, fisher.test</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># read in lobster's and personal data</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>salinity <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../Data/salinity-pickleweed.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 23 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+dbl (2): salinity_mS_cm, pickleweed
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../Data/Personal_Data_H2.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 <p><a href="https://github.com/ivan-mf/ENVS-193DS_homework-03">Github repository</a></p>
-<section id="problem-3.-affective-visualization." class="level1">
-<h1>Problem 3. Affective visualization.</h1>
+<section id="problem-1." class="level1">
+<h1>Problem 1.</h1>
 <section id="a." class="level3">
 <h3 class="anchored" data-anchor-id="a.">a.</h3>
-<p>My personal data is extremely personal because it centers on my mood and many predictor variables that could influence it. It is also related to my living in a new context. For these reasons, I find a collage or a drawing very appropriate, since it can contain many different elements and evoke the complexity behind mood variability.</p>
+<ol type="1">
+<li><p>The Pearson correlation measures the strength of a linear relationship between two continuous variables, in this case soil salinity (mS/cm) and pickleweed biomass (g). It assumes the data are normally distributed and the relationship is linear.</p></li>
+<li><p>The Spearman correlation measures the strength of a monotonic relationship using the ranked values of the variables and does not require normal data.</p></li>
+</ol>
 </section>
 <section id="b." class="level3">
 <h3 class="anchored" data-anchor-id="b.">b.</h3>
-<div class="quarto-figure quarto-figure-center">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse) <span class="co">#Loads ggplot2 and other useful packages</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(salinity, <span class="fu">aes</span>(<span class="at">x =</span> salinity_mS_cm, <span class="at">y =</span> pickleweed)) <span class="sc">+</span> <span class="co">#Creates plot and defines x and y variables</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"darkgreen"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="co">#Adds points with custom color</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="co">#Changes labels and title</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Relationship Between Soil Salinity and Pickleweed Biomass"</span>, <span class="co">#Makes a title</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Soil salinity (mS/cm)"</span>, <span class="co">#Labels x-axis with units</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"California pickleweed biomass (g)"</span> <span class="co">#Labels y-axis with units</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="co">#Changes the theme from the ggplot default</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
 <figure class="figure">
-<p><embed src="Images/Sketch.png.zip" class="img-fluid"></p>
-<figcaption>FIgure 1. Sketch.</figcaption>
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
+</div>
+</div>
 </div>
 </section>
 <section id="c." class="level3">
 <h3 class="anchored" data-anchor-id="c.">c.&nbsp;</h3>
-<div class="quarto-figure quarto-figure-center">
+<p>For liniarity</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(salinity, <span class="fu">aes</span>(<span class="at">x =</span> salinity_mS_cm, <span class="at">y =</span> pickleweed)) <span class="sc">+</span> <span class="co">#Creates scatterplot with the two variables</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"darkgreen"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="co">#Adds points to see the relationship</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">color =</span> <span class="st">"deeppink2"</span>) <span class="sc">+</span> <span class="co">#Adds regression line with confidence interval</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="co">#Uses a non-default theme</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
 <figure class="figure">
-<p><img src="Images/Draft.png" class="img-fluid figure-img"></p>
-<figcaption>FIgure 2. Draft. This is a draft because I have the tools to trace the drawing, to make changes and add colors</figcaption>
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
+</div>
+</div>
+</div>
+<p>For normality of salinity</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> salinity, <span class="fu">aes</span>(<span class="at">sample =</span> salinity_mS_cm)) <span class="sc">+</span> <span class="co">#Uses salinity values for QQ plot</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span> <span class="co">#Adds QQ points</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span> <span class="co">#Adds reference line</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="co">#Uses non-default theme</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ Plot of Soil Salinity"</span>) <span class="co">#Adds title</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For normality of pickleweed</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> salinity, <span class="fu">aes</span>(<span class="at">sample =</span> pickleweed)) <span class="sc">+</span> <span class="co">#Uses biomass values for QQ plot</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">color =</span> <span class="st">"orange"</span>) <span class="sc">+</span> <span class="co">#Adds QQ points</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span> <span class="co">#Adds reference line</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="co">#Uses non-default theme</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ Plot of Pickleweed Biomass"</span>) <span class="co">#Adds title</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>I checked the assumptions of linearity and normality. I checked linearity using a scatterplot of salinity and biomass. I checked normality using QQ plots for both variables.</p>
+<p>If the scatterplot shows a roughly linear pattern and the points in the QQ plots follow the reference line, the assumptions for the Pearson correlation test are reasonably satisfied.</p>
+<p>Pearson test:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(salinity<span class="sc">$</span>salinity_mS_cm, salinity<span class="sc">$</span>pickleweed, <span class="at">method =</span> <span class="st">"pearson"</span>) <span class="co">#Runs Pearson correlation test for biomass and salinity</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's product-moment correlation
+
+data:  salinity$salinity_mS_cm and salinity$pickleweed
+t = 2.8979, df = 21, p-value = 0.008605
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.1568265 0.7757682
+sample estimates:
+      cor 
+0.5344778 </code></pre>
+</div>
 </div>
 </section>
 <section id="d." class="level3">
-<h3 class="anchored" data-anchor-id="d.">d.</h3>
+<h3 class="anchored" data-anchor-id="d.">d.&nbsp;</h3>
+<p>Test used</p>
+<p>To evaluate the strength of the relationship between pickleweed biomass and soil salinity, I used a Pearson correlation test because both variables are continuous and we want to measure the strength of their linear relationship.</p>
+<p>Interpretation</p>
+<p>The Pearson correlation test showed a moderate positive correlation between soil salinity and pickleweed biomass (r = 0.534, p = 0.0086). This means that higher soil salinity tends to be associated with higher pickleweed biomass, and the relationship is statistically significant.</p>
+</section>
+<section id="e." class="level3">
+<h3 class="anchored" data-anchor-id="e.">e.</h3>
+<p>The results suggest that soil salinity is positively related to pickleweed biomass at the restoration site. This means that pickleweed may grow better in areas with higher salinity. For restoration planning, this suggests that planting pickleweed in more saline areas of the marsh may increase planting success.</p>
+</section>
+<section id="f." class="level3">
+<h3 class="anchored" data-anchor-id="f.">f.&nbsp;</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(salinity<span class="sc">$</span>salinity_mS_cm, salinity<span class="sc">$</span>pickleweed, <span class="at">method =</span> <span class="st">"spearman"</span>) <span class="co">#Runs Spearman rank correlation</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  salinity$salinity_mS_cm and salinity$pickleweed
+S = 824, p-value = 0.003426
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.5928854 </code></pre>
+</div>
+</div>
+<p>Both tests produced significant results, so they would lead to the same decision to reject the null hypothesis that there is no relationship between soil salinity and pickleweed biomass.</p>
+<p>Both tests also show a positive relationship, meaning that higher soil salinity is associated with higher pickleweed biomass. The Spearman test measures the relationship using ranked values, while the Pearson test measures the linear relationship between the variables.</p>
+</section>
+</section>
+<section id="problem-2." class="level1">
+<h1>Problem 2.</h1>
+<section id="a.-1" class="level3">
+<h3 class="anchored" data-anchor-id="a.-1">a.</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean column names and drop the N/A at the end</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>my_data_clean <span class="ot">&lt;-</span> my_data <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span>             <span class="co"># clean column names</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  (\(df) df[, <span class="sc">-</span><span class="fu">ncol</span>(df)])() <span class="sc">|&gt;</span> <span class="co"># remove the last column</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.omit</span>()                    <span class="co"># remove rows with any NA</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot of mood by conversation</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> my_data_clean,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> conversation,  <span class="co"># X-axis: conversation (yes/no)</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> mood_index,          <span class="co"># Y-axis: mood score</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> conversation)) <span class="sc">+</span>  <span class="co"># Color points by conversation</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span>  <span class="co"># Add boxplots</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span>  <span class="co"># Add jittered points for detail</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"yes"</span> <span class="ot">=</span> <span class="st">"deeppink3"</span>,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"no"</span> <span class="ot">=</span> <span class="st">"blue4"</span>)) <span class="sc">+</span>  <span class="co"># Set custom colors</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Mood barely differs depending on conversation"</span>,  <span class="co"># Plot title</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Conversation"</span>,  <span class="co"># X-axis label</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Mood"</span>) <span class="sc">+</span>        <span class="co"># Y-axis label</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_light</span>()  <span class="co"># Use a light theme</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scatter + line plot of mood over time</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> my_data_clean,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> date,  <span class="co"># X-axis: date</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">y =</span> mood_index)) <span class="sc">+</span>  <span class="co"># Y-axis: mood</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"darkblue"</span>,  <span class="co"># Points color</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">alpha =</span> <span class="fl">0.7</span>,         <span class="co"># Points transparency</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span>          <span class="co"># Points size</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"deeppink2"</span>,  <span class="co"># Line color</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span>      <span class="co"># Line thickness</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Mood varies over time"</span>,  <span class="co"># Plot title</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Date"</span>,                      <span class="co"># X-axis label</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Mood"</span>) <span class="sc">+</span>                    <span class="co"># Y-axis label</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span>                     <span class="co"># Minimal theme for cleaner look</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">8</span>))  <span class="co"># Rotate &amp; smaller text</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Homework-03_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="b.-1" class="level3">
+<h3 class="anchored" data-anchor-id="b.-1">b.</h3>
+<p>Figure 1. Mood index recorded over time three times per day between January 05 (first day in UCSB) and March 6, 2026. The plot shows daily variation in mood, with values fluctuating substantially from negative to positive levels.</p>
+<p>Figure 2. Distribution of mood scores depending on whether a meaningful conversation occurred. The boxplots and individual observations suggest that mood tends to be slightly higher when a conversation takes place, although the overall difference between the two groups appears small.</p>
+</section>
+</section>
+<section id="problem-3.-affective-visualization." class="level1">
+<h1>Problem 3. Affective visualization.</h1>
+<section id="a.-2" class="level3">
+<h3 class="anchored" data-anchor-id="a.-2">a.</h3>
+<p>My personal data is extremely personal because it centers on my mood and many predictor variables that could influence it. It is also related to my living in a new context. For these reasons, I find a collage or a drawing very appropriate, since it can contain many different elements and evoke the complexity behind mood variability.</p>
+</section>
+<section id="b.-2" class="level3">
+<h3 class="anchored" data-anchor-id="b.-2">b.</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Images/S.png" class="img-fluid figure-img"></p>
+<figcaption>FIgure 1. Sketch.</figcaption>
+</figure>
+</div>
+</section>
+<section id="c.-1" class="level3">
+<h3 class="anchored" data-anchor-id="c.-1">c.&nbsp;</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Images/D.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 2. Draft. This is a draft because I have the tools to trace the drawing, to make changes and add colors</figcaption>
+</figure>
+</div>
+</section>
+<section id="d.-1" class="level3">
+<h3 class="anchored" data-anchor-id="d.-1">d.</h3>
 <p>The data, visible in the main part of the drawing, show the mood index and time on the y- and x-axes, respectively. Surrounding and interspersed among the data are several objects, concepts, and places that influence my mood during my experience of moving to UCSB. These include music, friendship represented by a butterfly, the sea, sports, dark and white clouds, a foggy atmosphere, the UCSB entrance arch, and also the invasions and violent deportations carried out by the United States, represented by missiles and the border wall.</p>
 <p>I found the art of Jill Pelto especially influential to my work because much of her art displays data as time series and surrounds them with a fragmented composition of related elements.</p>
 <p>The final form of my work will be a drawing colored with colored pencils.</p>
 <p>The process of creating the work was very natural. Because almost every object is relatively independent from the others, I decided which elements to include and where to place them as I was already working on the drawing.</p>
 </section>
-<section id="e." class="level3">
-<h3 class="anchored" data-anchor-id="e.">e.</h3>
+<section id="e.-1" class="level3">
+<h3 class="anchored" data-anchor-id="e.-1">e.</h3>
 <p><a href="https://docs.google.com/presentation/d/1C1dGhTUA-WnLjowYeCsNullYbEempnNMbGhU526tVL4/edit?usp=sharing">View</a></p>
 </section>
 </section>
 <section id="problem-4" class="level1">
 <h1>Problem 4</h1>
-<section id="a.-1" class="level3">
-<h3 class="anchored" data-anchor-id="a.-1">a.</h3>
-<p>The authors used more than one statistical test to answer the main research question, but I’m focusing in logistic regression. Where the response variable is hte dark diversity probability (PDD), and the predictor variables: Tree height (HT), Specific leaf area (SLA), Wood density (WD), Leaf nitrogen content (N), Dispersal distance, Mycorrhizal type.</p>
+<section id="a.-revisit-and-summarize" class="level3">
+<h3 class="anchored" data-anchor-id="a.-revisit-and-summarize">a. Revisit and summarize</h3>
+<p>The authors used more than one statistical test to answer the main research question, but I’m focusing in logistic regression. Where the response variable is the dark diversity probability (PDD), and the predictor variables: Tree height (HT), Specific leaf area (SLA), Wood density (WD), Leaf nitrogen content (N), Dispersal distance, Mycorrhizal type.</p>
 <p><img src="Images/F.png" class="img-fluid"></p>
 </section>
-<section id="b.-1" class="level3">
-<h3 class="anchored" data-anchor-id="b.-1">b.</h3>
+<section id="b.-visual-clarity" class="level3">
+<h3 class="anchored" data-anchor-id="b.-visual-clarity">b. Visual clarity</h3>
+<p>The figure inverts the axis as we usually work in class, but it effectively communicates results. It plots functional traits on the y-axis against their coefficient estimates and standard errors on the x-axis. It explicitly presents the summary statistics, using blue bars to represent the mean coefficient estimates and error bars for the standard errors without cluttering the visualization with underlying raw data.</p>
+</section>
+<section id="c.-aesthetic-clarity" class="level3">
+<h3 class="anchored" data-anchor-id="c.-aesthetic-clarity">c.&nbsp;Aesthetic clarity</h3>
+<p>The authors managed visual clutter effectively in the figure. They prioritize clean layouts that emphasize the statistical outcomes. The data-ink ratio is high because nearly all visual elements, such as the bars directly convey informational value with minimal decorative ink.</p>
+</section>
+<section id="d.-recommendations" class="level3">
+<h3 class="anchored" data-anchor-id="d.-recommendations">d.&nbsp;Recommendations</h3>
+<p>To improve Figure 2, I recommend expanding the y-axis abbreviations, like “Wood Density” instead of “WD” and reordering the variables by their effect size to make the most influential drivers of dark diversity immediately apparent. Also, including faintly jittered raw data points would provide a better sense of the underlying species distribution and variability, which is currently hidden by the synthesized mean estimates.</p>
 </section>
 </section>
 

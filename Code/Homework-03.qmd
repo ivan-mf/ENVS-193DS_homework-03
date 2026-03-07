@@ -15,8 +15,8 @@ library(readxl)
 
 ```{r}
 # read in lobster's and personal data
-salinity <- read_csv("Data/salinity-pickleweed.csv")
-my_data <- read.csv("Data/Personal_Data_H2.csv")
+salinity <- read_csv("../Data/salinity-pickleweed.csv")
+my_data <- read.csv("../Data/Personal_Data_H2.csv")
 ```
 
 [Github repository](https://github.com/ivan-mf/ENVS-193DS_homework-03)
