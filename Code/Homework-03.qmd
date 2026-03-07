@@ -1,0 +1,215 @@
+---
+title: "Homework 3"
+author: "Iván Morales Flores"
+date: "2026-03-05"
+format: html
+title-block: false
+---
+
+```{r}
+# load libraries
+library(tidyverse)
+library(janitor)
+library(readxl)
+```
+
+```{r}
+# read in lobster's and personal data
+salinity <- read_csv("Data/salinity-pickleweed.csv")
+my_data <- read.csv("Data/Personal_Data_H2.csv")
+```
+
+[Github repository](https://github.com/ivan-mf/ENVS-193DS_homework-03)
+
+# Problem 1.
+
+### a. 
+1. The Pearson correlation measures the strength of a linear relationship between two continuous variables, in this case soil salinity (mS/cm) and pickleweed biomass (g). It assumes the data are normally distributed and the relationship is linear.
+
+2. The Spearman correlation measures the strength of a monotonic relationship using the ranked values of the variables and does not require normal data.
+
+### b. 
+```{r}
+library(tidyverse) #Loads ggplot2 and other useful packages
+
+ggplot(salinity, aes(x = salinity_mS_cm, y = pickleweed)) + #Creates plot and defines x and y variables
+  geom_point(color = "darkgreen", size = 3) + #Adds points with custom color
+  
+  labs( #Changes labels and title
+    title = "Relationship Between Soil Salinity and Pickleweed Biomass", #Makes a title
+    x = "Soil salinity (mS/cm)", #Labels x-axis with units
+    y = "California pickleweed biomass (g)" #Labels y-axis with units
+  ) +
+  theme_classic() #Changes the theme from the ggplot default
+```
+
+### c. 
+
+For liniarity 
+```{r}
+ggplot(salinity, aes(x = salinity_mS_cm, y = pickleweed)) + #Creates scatterplot with the two variables
+  geom_point(color = "darkgreen", size = 3) + #Adds points to see the relationship
+  geom_smooth(method = "lm", color = "deeppink2") + #Adds regression line with confidence interval
+  theme_classic() #Uses a non-default theme
+```
+
+For normality of salinity
+
+```{r}
+ggplot(data = salinity, aes(sample = salinity_mS_cm)) + #Uses salinity values for QQ plot
+  stat_qq(color = "red") + #Adds QQ points
+  stat_qq_line(color = "blue") + #Adds reference line
+  theme_minimal() + #Uses non-default theme
+  labs(title = "QQ Plot of Soil Salinity") #Adds title
+```
+
+For normality of pickleweed
+```{r}
+ggplot(data = salinity, aes(sample = pickleweed)) + #Uses biomass values for QQ plot
+  stat_qq(color = "orange") + #Adds QQ points
+  stat_qq_line(color = "blue") + #Adds reference line
+  theme_minimal() + #Uses non-default theme
+  labs(title = "QQ Plot of Pickleweed Biomass") #Adds title
+```
+
+I checked the assumptions of linearity and normality. I checked linearity using a scatterplot of salinity and biomass. I checked normality using QQ plots for both variables.
+
+If the scatterplot shows a roughly linear pattern and the points in the QQ plots follow the reference line, the assumptions for the Pearson correlation test are reasonably satisfied.
+
+Pearson test: 
+```{r}
+cor.test(salinity$salinity_mS_cm, salinity$pickleweed, method = "pearson") #Runs Pearson correlation test for biomass and salinity
+```
+
+### d. 
+
+Test used
+
+To evaluate the strength of the relationship between pickleweed biomass and soil salinity, I used a Pearson correlation test because both variables are continuous and we want to measure the strength of their linear relationship.
+
+Interpretation
+
+The Pearson correlation test showed a moderate positive correlation between soil salinity and pickleweed biomass (r = 0.534, p = 0.0086). This means that higher soil salinity tends to be associated with higher pickleweed biomass, and the relationship is statistically significant.
+
+### e. 
+
+The results suggest that soil salinity is positively related to pickleweed biomass at the restoration site. This means that pickleweed may grow better in areas with higher salinity. For restoration planning, this suggests that planting pickleweed in more saline areas of the marsh may increase planting success.
+
+### f. 
+
+```{r}
+
+```
+
+
+```{r}
+cor.test(salinity$salinity_mS_cm, salinity$pickleweed, method = "spearman") #Runs Spearman rank correlation
+
+```
+
+
+Both tests produced significant results, so they would lead to the same decision to reject the null hypothesis that there is no relationship between soil salinity and pickleweed biomass.
+
+Both tests also show a positive relationship, meaning that higher soil salinity is associated with higher pickleweed biomass. The Spearman test measures the relationship using ranked values, while the Pearson test measures the linear relationship between the variables.
+
+# Problem 2. 
+
+### a.
+```{r}
+# Clean column names and drop the N/A at the end
+my_data_clean <- my_data |>
+  clean_names() |>             # clean column names
+  (\(df) df[, -ncol(df)])() |> # remove the last column
+  na.omit()                    # remove rows with any NA
+
+# Boxplot of mood by conversation
+ggplot(data = my_data_clean,
+       aes(x = conversation,  # X-axis: conversation (yes/no)
+           y = mood_index,          # Y-axis: mood score
+           color = conversation)) +  # Color points by conversation
+  geom_boxplot() +  # Add boxplots
+  geom_jitter(width = 0.1, alpha = 0.5) +  # Add jittered points for detail
+  scale_color_manual(values = c("yes" = "deeppink3",
+                                "no" = "blue4")) +  # Set custom colors
+  labs(title = "Mood barely differs depending on conversation",  # Plot title
+       x = "Conversation",  # X-axis label
+       y = "Mood") +        # Y-axis label
+  theme_light()  # Use a light theme
+
+```
+
+
+```{r}
+# Scatter + line plot of mood over time
+ggplot(data = my_data_clean,
+       aes(x = date,  # X-axis: date
+           y = mood_index)) +  # Y-axis: mood
+  geom_point(color = "darkblue",  # Points color
+             alpha = 0.7,         # Points transparency
+             size = 2) +          # Points size
+  geom_line(color = "deeppink2",  # Line color
+            linewidth = 1) +      # Line thickness
+  labs(title = "Mood varies over time",  # Plot title
+       x = "Date",                      # X-axis label
+       y = "Mood") +                    # Y-axis label
+  theme_minimal() +                     # Minimal theme for cleaner look
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 8))  # Rotate & smaller text
+```
+
+### b. 
+
+Figure 1. Mood index recorded over time three times per day between January 05 (first day in UCSB) and March 6, 2026. The plot shows daily variation in mood, with values fluctuating substantially from negative to positive levels.
+
+Figure 2. Distribution of mood scores depending on whether a meaningful conversation occurred. The boxplots and individual observations suggest that mood tends to be slightly higher when a conversation takes place, although the overall difference between the two groups appears small.
+
+# Problem 3. Affective visualization.
+
+### a.
+
+My personal data is extremely personal because it centers on my mood and many predictor variables that could influence it. It is also related to my living in a new context. For these reasons, I find a collage or a drawing very appropriate, since it can contain many different elements and evoke the complexity behind mood variability.
+
+### b. 
+![FIgure 1. Sketch.](Images/S.png)
+
+### c. 
+
+![Figure 2. Draft. This is a draft because I have the tools to trace the drawing, to make changes and add colors](Images/D.png)
+
+
+### d.
+
+The data, visible in the main part of the drawing, show the mood index and time on the y- and x-axes, respectively. Surrounding and interspersed among the data are several objects, concepts, and places that influence my mood during my experience of moving to UCSB. These include music, friendship represented by a butterfly, the sea, sports, dark and white clouds, a foggy atmosphere, the UCSB entrance arch, and also the invasions and violent deportations carried out by the United States, represented by missiles and the border wall.
+
+I found the art of Jill Pelto especially influential to my work because much of her art displays data as time series and surrounds them with a fragmented composition of related elements.
+
+The final form of my work will be a drawing colored with colored pencils.
+
+The process of creating the work was very natural. Because almost every object is relatively independent from the others, I decided which elements to include and where to place them as I was already working on the drawing.
+
+
+### e. 
+
+[View](https://docs.google.com/presentation/d/1C1dGhTUA-WnLjowYeCsNullYbEempnNMbGhU526tVL4/edit?usp=sharing)
+
+# Problem 4 
+
+### a. Revisit and summarize
+
+The authors used more than one statistical test to answer the main research question, but I'm focusing in logistic regression. Where the response variable is the dark diversity probability (PDD), and the predictor variables: Tree height (HT), Specific leaf area (SLA), Wood density (WD), Leaf nitrogen content (N), Dispersal distance, Mycorrhizal type.
+
+![](Images/F.png)
+
+### b. Visual clarity
+
+The figure inverts the axis as we usually work in class, but it effectively communicates results. It plots functional traits on the y-axis against their coefficient estimates and standard errors on the x-axis. It explicitly presents the summary statistics, using blue bars to represent the mean coefficient estimates and error bars for the standard errors without cluttering the visualization with underlying raw data. 
+
+
+### c. Aesthetic clarity
+The authors managed visual clutter effectively in the figure. They prioritize clean layouts that emphasize the statistical outcomes. The data-ink ratio is high because nearly all visual elements, such as the bars directly convey informational value with minimal decorative ink. 
+
+
+### d. Recommendations
+
+To improve Figure 2, I recommend expanding the y-axis abbreviations, like "Wood Density" instead of "WD" and reordering the variables by their effect size to make the most influential drivers of dark diversity immediately apparent. Also, including faintly jittered raw data points would provide a better sense of the underlying species distribution and variability, which is currently hidden by the synthesized mean estimates.
+
+
